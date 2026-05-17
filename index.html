@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>데일리한복 | Premium Online Rental Boutique</title>
+    
+    <style>
+        /* 🏆 [폰트 설정] 자체 폴더(/fonts/)의 실제 파일명 연결 */
+        @font-face {
+            font-family: 'Paperlogy';
+            src: url('/fonts/Paperlogy-4Regular.woff2') format('woff2');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Paperlogy';
+            src: url('/fonts/Paperlogy-7Bold.woff2') format('woff2');
+            font-weight: 700; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Paperlogy';
+            src: url('/fonts/Paperlogy-9Black.woff2') format('woff2');
+            font-weight: 900; font-style: normal;
+        }
+
+        :root { 
+            --dh-gold: #B8977E; --dh-mint: #9DCFB8; --dh-navy: #0A1D37;
+            --dh-black: #1A1A1A; --dh-gray-bg: #F8F9FA; --dh-white: #FFFFFF; 
+            --dh-red: #E63946; --naver-green: #03C75A;
+            --pc-width: 1200px;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; letter-spacing: -1px; }
+        body { margin: 0; font-family: 'Paperlogy', sans-serif !important; background-color: #F1F2F4; color: var(--dh-black); line-height: 1.5; }
+
+        .site-container { width: 100%; max-width: var(--pc-width); margin: 0 auto; background-color: var(--dh-white); min-height: 100vh; position: relative; box-shadow: 0 0 100px rgba(0,0,0,0.05); }
+
+        header { position: sticky; top: 0; width: 100%; max-width: var(--pc-width); padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(255,255,255,0.85); backdrop-filter: blur(15px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .logo { font-size: 1.3rem; font-weight: 900; color: var(--dh-black); text-decoration: none; letter-spacing: -2px; }
+
+        /* 1. Hero */
+        .hero { padding: 0; position: relative; height: 80vh; min-height: 500px; overflow: hidden; }
+        .hero-img { width: 100%; height: 100%; background: #222 url('/assets/main_01.webp') center/cover no-repeat; display: flex; flex-direction: column; justify-content: flex-end; padding: 60px 40px; color: #fff; position: relative; }
+        .hero-img::before { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); z-index: 1; }
+        .hero-img::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 70%; background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%); z-index: 2; }
+        .hero-content { position: relative; z-index: 3; max-width: 800px; }
+        .hero-content p { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 900; color: var(--dh-gold); margin: 0 0 10px 0; line-height: 1.1; letter-spacing: -2px; text-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+        .hero-content h1 { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 900; margin: 0; line-height: 1.2; text-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+
+        .sec-wrap { padding: 100px 40px; border-bottom: 1px solid #F1F2F4; }
+        .sec-header { margin-bottom: 40px; }
+        .micro-tag { display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--dh-gold); letter-spacing: 2px; margin-bottom: 10px; }
+        .sec-title h2 { font-size: 2.4rem; font-weight: 900; margin: 0; line-height: 1.2; letter-spacing: -2px; }
+
+        /* 공통 태그 스타일 */
+        .tag-wrap { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .tag { font-size: 0.75rem; color: #888; font-weight: 400; }
+
+        /* 🛍️ 2. 지금 잘 나가요 */
+        .best-scroll { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: none; }
+        .best-item { width: 280px; flex-shrink: 0; text-decoration: none; color: inherit; }
+        .best-img { width: 100%; aspect-ratio: 1 / 1.3; border-radius: 4px; background: #F8F9FA center/cover no-repeat; position: relative; overflow: hidden; }
+        .best-badge { position: absolute; top: 15px; left: 15px; background: var(--dh-black); color: #fff; padding: 5px 12px; font-size: 0.65rem; font-weight: 800; border-radius: 2px; }
+        .best-item b { display: block; margin-top: 15px; font-size: 1.1rem; font-weight: 800; }
+
+        /* 🖼️ 3. 룩북 갤러리 */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 15px; }
+        .gallery-item { text-decoration: none; color: inherit; }
+        .gallery-img { width: 100%; aspect-ratio: 1 / 1.4; background: #eee center/cover no-repeat; border-radius: 2px; margin-bottom: 12px; }
+        .gallery-item b { font-size: 1rem; font-weight: 800; display: block; }
+
+        /* 🔄 4. 스마트 대여 시스템 */
+        .process-sec { background-color: var(--dh-gray-bg); padding: 100px 40px; }
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .step-card { background: var(--dh-white); padding: 30px; border-radius: 8px; border: 1px solid rgba(0,0,0,0.03); }
+        .step-icon { width: 40px; height: 40px; margin-bottom: 20px; }
+        .step-icon svg { width: 100%; height: 100%; fill: var(--dh-gold); }
+        .step-card h3 { font-size: 1.2rem; font-weight: 800; margin: 0 0 10px 0; }
+        .step-card p { font-size: 0.85rem; color: #777; margin: 0; line-height: 1.5; }
+
+        /* 📏 5. 사이즈 가이드 */
+        .size-room { background: var(--dh-navy); color: #fff; padding: 100px 40px; border-radius: 50px 50px 0 0; margin-top: -30px; position: relative; z-index: 10; }
+        .measure-intro { display: flex; flex-direction: column; align-items: center; margin-bottom: 60px; }
+        .measure-visual { background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px; text-align: center; width: 100%; max-width: 600px; margin-bottom: 50px; }
+        .measure-visual img { width: 100%; height: auto; border-radius: 20px; filter: brightness(1.1); }
+        .m-item { margin-bottom: 25px; border-left: 3px solid var(--dh-mint); padding-left: 20px; }
+        .m-item b { font-size: 1.2rem; display: block; margin-bottom: 5px; color: var(--dh-mint); }
+        .size-tabs { display: flex; gap: 8px; margin-bottom: 25px; max-width: 800px; margin-left: auto; margin-right: auto;}
+        .tab-btn { flex: 1; padding: 18px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); background: transparent; color: #fff; font-weight: 800; cursor: pointer; font-size: 0.8rem; }
+        .tab-btn.active { background: var(--dh-white); color: var(--dh-navy); }
+        .table-box { background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); padding: 20px; max-width: 800px; margin-left: auto; margin-right: auto;}
+        table { width: 100%; border-collapse: collapse; text-align: center; }
+        td { padding: 15px; font-size: 1.4rem; font-weight: 800; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+        /* 🏆 치마길이 가이드 (한글 표기 명확화) */
+        .sk-guide-label { text-align: center; color: var(--dh-mint); font-weight: 800; font-size: 1rem; letter-spacing: 2px; margin: 60px 0 30px; }
+        .length-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 800px; margin: 0 auto; }
+        .l-card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 8px; text-align: center; }
+        .l-card span { font-size: 1.6rem; font-weight: 900; display: block; color: #fff; }
+
+        /* 📝 6. 대여 약관 (프리미엄 카드형 디자인) */
+        .terms-sec { padding: 100px 40px; background: #FFF; }
+        .terms-badge { background: var(--dh-red); color: #fff; padding: 4px 12px; display: inline-block; font-weight: 800; font-size: 0.8rem; margin-bottom: 15px; border-radius: 2px; }
+        .terms-main-title { font-size: 2.5rem; font-weight: 900; margin-bottom: 10px; letter-spacing: -2px; }
+        .terms-warning { color: #666; font-size: 0.95rem; margin-bottom: 50px; line-height: 1.6; }
+        
+        .terms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+        .term-card { background: #F8F9FA; padding: 40px; border-radius: 12px; border: 1px solid #EEE; transition: 0.3s; }
+        .term-card:hover { border-color: var(--dh-gold); background: #FFF; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .term-card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 25px; color: #111; border-left: 4px solid var(--dh-gold); padding-left: 15px; }
+        .term-card ul { padding: 0; margin: 0; list-style: none; }
+        .term-card li { font-size: 0.95rem; color: #444; margin-bottom: 12px; padding-left: 20px; position: relative; line-height: 1.7; }
+        .term-card li::before { content: "•"; position: absolute; left: 0; color: #BBB; }
+        .accent-red { color: var(--dh-red); font-weight: 800; }
+
+        /* 환불 규정 카드 */
+        .term-card.wide { grid-column: span 2; }
+        .refund-container { width: 100%; border: 1px solid #EEE; margin-top: 25px; background: #FFF; }
+        .refund-header { background: #F1F2F4; display: flex; justify-content: space-between; padding: 15px 25px; border-bottom: 1px solid #EEE; font-weight: 800; font-size: 0.85rem; color: #555; }
+        .refund-item { display: flex; justify-content: space-between; padding: 15px 25px; border-bottom: 1px solid #EEE; font-size: 0.95rem; color: #333; }
+        .refund-item:last-child { border-bottom: none; }
+        .refund-item span:last-child { font-weight: 800; color: #000; }
+
+        .terms-agreement { text-align: center; background: var(--dh-navy); color: #FFF; padding: 30px; border-radius: 8px; margin-top: 60px; font-weight: 700; font-size: 1.1rem; }
+
+        /* 🏆 7. 푸터 (여백 최적화) */
+        footer { padding: 80px 40px 250px; text-align: center; color: #AAA; font-size: 0.75rem; line-height: 1.8; background: #F8F9FA; }
+
+        /* 📞 고정 CTA */
+        .fixed-action { position: fixed; bottom: 30px; width: calc(100% - 60px); max-width: 1140px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 1000; }
+        .btn { flex: 1; height: 70px; border-radius: 4px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 900; font-size: 1rem; box-shadow: 0 15px 30px rgba(0,0,0,0.15); font-family: 'Paperlogy', sans-serif; transition: 0.3s; }
+        .btn-kakao { background: #FEE500; color: #3C1E1E; }
+        .btn-naver { background: var(--naver-green); color: #fff; }
+        .btn:hover { transform: translateY(-3px); }
+
+        @media (max-width: 800px) {
+            header { padding: 15px 20px; }
+            .sec-wrap { padding: 60px 20px; }
+            .hero { height: auto; aspect-ratio: 1 / 1.2; min-height: auto; }
+            .hero-img { padding: 30px 20px; }
+            .hero-content p { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.2; letter-spacing: -1px; margin-bottom: 5px; }
+            .hero-content h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.3; }
+            .best-item { width: 220px; } 
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 25px 10px; }
+            /* 프로세스 모바일 2x2 */
+            .process-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .step-card { padding: 25px 15px; }
+            .size-room { padding: 60px 20px; border-radius: 30px 30px 0 0; }
+            .measure-intro { gap: 30px; }
+            .measure-visual { padding: 15px; margin-bottom: 30px; }
+            /* 약관 모바일 1열 */
+            .terms-sec { padding: 60px 20px; }
+            .terms-main-title { font-size: 1.9rem; }
+            .terms-grid { grid-template-columns: 1fr; }
+            .term-card { padding: 30px 20px; }
+            .term-card.wide { grid-column: span 1; }
+            footer { padding-bottom: 180px; }
+            .fixed-action { bottom: 15px; width: calc(100% - 30px); gap: 8px; }
+            .btn { height: 60px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site-container">
+        <header>
+            <a href="#" class="logo">DAILY HANBOK</a>
+            <div style="font-size: 0.7rem; font-weight: 800; color: var(--dh-gold);">ONLINE BOUTIQUE</div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-img">
+                <div class="hero-content">
+                    <p>데일리한복</p>
+                    <h1>가장 완벽한 하루를<br>문앞까지 배송합니다.</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec-wrap">
+            <div class="sec-header">
+                <span class="micro-tag">BEST COLLECTIONS</span>
+                <div class="sec-title"><h2>지금 사랑받는 스타일</h2></div>
+            </div>
+            <div class="best-scroll">
+                <div class="best-item">
+                    <div class="best-img" style="background-image:url('/assets/look1.webp')"><div class="best-badge">BEST 01</div></div>
+                    <b>그미리내 2인 세트</b>
+                    <div class="tag-wrap"><span class="tag">#천연실크</span><span class="tag">#웨딩촬영</span><span class="tag">#돌잔치</span></div>
+                </div>
+                <div class="best-item">
+                    <div class="best-img" style="background-image:url('/assets/look2.webp')"><div class="best-badge">BEST 02</div></div>
+                    <b>목련</b>
+                    <div class="tag-wrap"><span class="tag">#기성비최고</span><span class="tag">#웨딩촬영</span><span class="tag">#화사한색감</span></div>
+                </div>
+                <div class="best-item">
+                    <div class="best-img" style="background-image:url('/assets/look3.webp')"><div class="best-badge">BEST 03</div></div>
+                    <b>금룡</b>
+                    <div class="tag-wrap"><span class="tag">#돌잔치추천</span><span class="tag">#고급자수</span><span class="tag">#현대적디자인</span></div>
+                </div>
+                <div class="best-item">
+                    <div class="best-img" style="background-image:url('/assets/look4.webp')"><div class="best-badge">BEST 04</div></div>
+                    <b>연달래</b>
+                    <div class="tag-wrap"><span class="tag">#웨딩촬영</span><span class="tag">#사랑스러움</span><span class="tag">#커플한복</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec-wrap">
+            <div class="sec-header">
+                <span class="micro-tag">GALLERY</span>
+                <div class="sec-title"><h2>시그니처 룩북</h2></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g1.webp')"></div>
+                    <b>쾌자 1번</b>
+                    <div class="tag-wrap"><span class="tag">#혼주한복</span><span class="tag">#가족한복</span></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g2.webp')"></div>
+                    <b>흰모란</b>
+                    <div class="tag-wrap"><span class="tag">#고급한복대여</span><span class="tag">#부모님한복</span></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g3.webp')"></div>
+                    <b>청홍연</b>
+                    <div class="tag-wrap"><span class="tag">#클래식</span><span class="tag">#고급실크</span></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g4.webp')"></div>
+                    <b>화은</b>
+                    <div class="tag-wrap"><span class="tag">#웨딩스냅</span><span class="tag">#화이트</span></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g5.webp')"></div>
+                    <b>황금별</b>
+                    <div class="tag-wrap"><span class="tag">#3인세트</span><span class="tag">#돌잔치</span></div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img" style="background-image:url('/assets/g6.webp')"></div>
+                    <b>새벽이슬</b>
+                    <div class="tag-wrap"><span class="tag">#러블리</span><span class="tag">#인기상품</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="process-sec">
+            <div class="sec-header">
+                <span class="micro-tag">HOW TO RENT</span>
+                <div class="sec-title"><h2>1분 완성 대여 시스템</h2></div>
+            </div>
+            <div class="process-grid">
+                <div class="step-card">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M17 18a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M7 18a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2M20 9.4L18.6 14c-.3 1.1-1.3 2-2.5 2h-6c-1.2 0-2.2-.9-2.5-2L6.2 9.4h13.8M18.5 7H4L3.2 5H2V3h2.3l.8 2H18v2h.5M9.3 14h5.4L15.9 9.4H8.1l1.2 4.6"/></svg></div>
+                    <h3>디자인 선택</h3>
+                    <p>네이버스토어에서 마음에 드는 디자인 선택</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3v12h2a3 3 0 0 0 3 3a3 3 0 0 0 3-3h6a3 3 0 0 0 3 3a3 3 0 0 0 3-3h2v-5l-3-3M18 17a1 1 0 1 1 0-2a1 1 0 0 1 0 2m-10 0a1 1 0 1 1 0-2a1 1 0 0 1 0 2"/></svg></div>
+                    <h3>안심 배송</h3>
+                    <p>행사 2일 전, 살균 컨디션 도착</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2m8 3a5 5 0 0 0-5 5a5 5 0 0 0 5 5a5 5 0 0 0 5-5a5 5 0 0 0-5-5"/></svg></div>
+                    <h3>아름다운 하루</h3>
+                    <p>인생샷과 함께 하루를 즐기세요</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon"><svg viewBox="0 0 24 24"><path d="M12 21l-9-5V7l9-5l9 5v9l-9 5"/></svg></div>
+                    <h3>문 앞 반납</h3>
+                    <p>박스 그대로 문 앞에 두시면 자동 수거</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="size-room">
+            <div class="sec-header">
+                <span class="micro-tag" style="color:var(--dh-mint)">FIT GUIDE</span>
+                <div class="sec-title"><h2 style="color:#fff;">비대면 피팅 서비스</h2></div>
+            </div>
+            <div class="measure-intro">
+                <div class="measure-visual"><img src="/assets/measurement_diagram.webp" alt="가이드"></div>
+                <div class="measure-text">
+                    <div class="m-item"><b>A. 가슴둘레</b><p>정면으로 바로 서서 가장 높은 부분을 중점으로 수평에 맞게 측정</p></div>
+                    <div class="m-item"><b>B. 화장길이</b><p>뒷목부터 어깨선을 지나 손목 뼈보다 3cm 더 지난 지점까지 측정</p></div>
+                    <div class="m-item"><b>C. 총장</b><p>목 뒤, 튀어나온 뼈를 시작점으로 하여 발끝까지 수직으로 측정</p></div>
+                </div>
+            </div>
+            <div class="size-tabs">
+                <button class="tab-btn active" onclick="showSize('w')">WOMEN SIZE</button>
+                <button class="tab-btn" onclick="showSize('m')">MEN SIZE</button>
+            </div>
+            <div class="table-box" id="sizeTable">
+                <table>
+                    <thead><tr style="color:#718096; font-size:0.7rem;"><th>호수</th><th>가슴둘레(CM)</th></tr></thead>
+                    <tbody>
+                        <tr><td>55</td><td>85-89</td></tr><tr><td>66</td><td>90-94</td></tr>
+                        <tr><td>77</td><td>95-99</td></tr><tr><td>88</td><td>100-104</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="sk-guide-label">SKIRT LENGTH GUIDE<br><span style="font-size:1.1rem; color:#FFF; display:block; margin-top:5px;">치마길이 가이드</span></div>
+            <div class="length-grid">
+                <div class="l-card"><span>S</span><p style="font-size:0.75rem; color:#718096;">155-160 cm</p></div>
+                <div class="l-card" style="border:1.1px solid var(--dh-mint); background: rgba(157, 207, 184, 0.05);"><span>M</span><p style="font-size:0.75rem; color:#718096;">160-165 cm</p></div>
+                <div class="l-card"><span>L</span><p style="font-size:0.75rem; color:#718096;">166-170 cm</p></div>
+            </div>
+        </section>
+
+        <section class="terms-sec">
+            <div class="terms-badge">※필독사항※</div>
+            <h1 class="terms-main-title">데일리한복 대여 약관</h1>
+            <p class="terms-warning">아래 주의사항을 읽지 않으셔서 발생한 피해의 책임은 모두 소비자에게 있습니다.</p>
+
+            <div class="terms-grid">
+                <div class="term-card">
+                    <h3>1. 사이즈 선택</h3>
+                    <ul>
+                        <li>사이즈표를 꼭 참고하여 주문하시길 바랍니다.</li>
+                        <li>사이즈 측정 오류로 인한 사이즈 교환의 경우, <span class="accent-red">추가요금이 발생</span>됩니다.</li>
+                    </ul>
+                </div>
+                <div class="term-card">
+                    <h3>2. 배송 관련</h3>
+                    <ul>
+                        <li>행사 일정에 맞춰 배송해 드리지만, 간혹 택배사의 사정으로 지연될 수 있습니다.</li>
+                        <li>택배사 배송 지연으로 인한 손해배상을 하지 않습니다.</li>
+                        <li><span class="accent-red">약 1주일 전 주문을 요합니다.</span></li>
+                        <li>공휴일이 끼어 있다면 배송 날짜를 조절하여 수령에 착오 없으시길 바랍니다.</li>
+                    </ul>
+                </div>
+                <div class="term-card">
+                    <h3>3. 반납 규정</h3>
+                    <ul>
+                        <li>행사 당일 기준 <span class="accent-red">바로 다음 날에 반납</span>해 주셔야 합니다.</li>
+                        <li>한복 외 소품 및 장신구들도 받은 그대로 반납해주셔야 합니다.</li>
+                        <li>반납 당일 부재 중으로 상품 미수거 시, <span class="accent-red">직접 발송(비용 고객부담)</span> 하셔야 합니다.</li>
+                        <li>연체료: 2박 3일 기준, 1일 초과 시 2만원 부과 (운송장 날짜 기준)</li>
+                    </ul>
+                </div>
+                <div class="term-card">
+                    <h3>4. 손실 및 훼손</h3>
+                    <ul>
+                        <li>세탁 가능한 간단한 오염이나 구김은 세탁비가 발생하지 않습니다.</li>
+                        <li>세탁 불가 오염/찢어짐 등 손상은 별도의 수선비 및 제작비가 청구됩니다.</li>
+                        <li><span class="accent-red">담배불, 기름 얼룩, 화장품 얼룩 등에 각별히 주의해 주세요.</span></li>
+                    </ul>
+                </div>
+                <div class="term-card wide">
+                    <h3>5. 취소 및 환불 규정</h3>
+                    <p style="font-size: 0.95rem; color:#555; margin-bottom: 20px;">행사일 예약제로 운영되어 다른 예약을 받지 못하므로 취소 시 아래 규정에 따라 환불됩니다.</p>
+                    <div class="refund-container">
+                        <div class="refund-header"><span>취소 시점</span><span>환불 금액</span></div>
+                        <div class="refund-item"><span>행사 4주 전</span><span>100% 환불</span></div>
+                        <div class="refund-item"><span>행사 4주 미만 ~ 3주 전</span><span>70% 환불</span></div>
+                        <div class="refund-item"><span>행사 3주 미만 ~ 2주 전</span><span>50% 환불</span></div>
+                        <div class="refund-item"><span class="accent-red">행사 2주 미만</span><span class="accent-red">환불 불가</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="terms-agreement">예약 진행은 위 사항을 모두 숙지하고 동의하셨음을 의미합니다.</div>
+        </section>
+
+        <footer>
+            DAILY HANBOK | 대표: 김태현 <br> 
+            부산광역시 부산진구 자유평화로 17 <br>
+            ⓒ Daily Hanbok Online. All Rights Reserved.
+        </footer>
+
+        <div class="fixed-action">
+            <a href="#" class="btn btn-kakao">카카오톡 상담</a>
+            <a href="https://smartstore.naver.com/eunhasu2580" class="btn btn-naver">네이버 예약하기</a>
+        </div>
+    </div>
+
+    <script>
+        function showSize(type) {
+            const btns = document.querySelectorAll('.tab-btn');
+            const table = document.getElementById('sizeTable');
+            btns.forEach(b => b.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            if(type === 'w') {
+                table.innerHTML = `<table><thead><tr style="color:#718096; font-size:0.7rem;"><th>호수</th><th>가슴둘레(CM)</th></tr></thead><tbody><tr><td>55</td><td>85-89</td></tr><tr><td>66</td><td>90-94</td></tr><tr><td>77</td><td>95-99</td></tr><tr><td>88</td><td>100-104</td></tr></tbody></table>`;
+            } else {
+                table.innerHTML = `<table><thead><tr style="color:#718096; font-size:0.7rem;"><th>호수</th><th>가슴둘레(CM)</th></tr></thead><tbody><tr><td>95</td><td>95-100</td></tr><tr><td>100</td><td>100-105</td></tr><tr><td>105</td><td>105-110</td></tr><tr><td>110</td><td>110-115</td></tr></tbody></table>`;
+            }
+        }
+    </script>
+</body>
+</html>
